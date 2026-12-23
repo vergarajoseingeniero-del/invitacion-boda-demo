@@ -3,10 +3,10 @@
    ========================================================================== */
 
 (() => {
-  const WEDDING_DATE_ISO = "2027-10-16T17:00:00-06:00";
-  const WEDDING_TITLE = "Boda de Novia & Novio";
-  const WEDDING_LOCATION = "Nombre del Salón o Hacienda, Ciudad, Estado";
-  const BANK_CLABE = "000000000000000000";
+  const WEDDING_DATE_ISO = "2027-09-18T17:00:00-06:00";
+  const WEDDING_TITLE = "Boda de Camila & Mateo";
+  const WEDDING_LOCATION = "Quinta Los Cipreses, Valle de Bravo, Estado de México";
+  const BANK_CLABE = "000123456789012345";
 
   const cinemaIntro = document.getElementById("cinema-intro");
   const envelopeEl = document.getElementById("envelope");
@@ -170,8 +170,8 @@
         "PRODID:-//Invitacion de Boda//ES",
         "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
-        "DTSTART:20271016T230000Z",
-        "DTEND:20271017T060000Z",
+        "DTSTART:20270918T230000Z",
+        "DTEND:20270919T060000Z",
         `SUMMARY:${WEDDING_TITLE}`,
         `LOCATION:${WEDDING_LOCATION}`,
         "DESCRIPTION:¡Nos emociona mucho compartir este día contigo!",
@@ -183,7 +183,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "invitacion-boda.ics";
+      a.download = "boda-camila-y-mateo.ics";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -271,7 +271,7 @@
     rsvpSuccess.hidden = false;
     if (data.attending === "yes") {
       rsvpSuccessTitle.textContent = "¡Qué alegría contar contigo!";
-      rsvpSuccessMsg.textContent = `Gracias, ${data.name}. Hemos registrado tu confirmación para ${data.guests} ${Number(data.guests) === 1 ? "persona" : "personas"}. ¡Te esperamos!`;
+      rsvpSuccessMsg.textContent = `Gracias, ${data.name}. Hemos registrado tu confirmación para ${data.guests} ${Number(data.guests) === 1 ? "persona" : "personas"}. ¡Te esperamos en Valle de Bravo!`;
     } else {
       rsvpSuccessTitle.textContent = "Gracias por avisarnos";
       rsvpSuccessMsg.textContent = `Lamentamos mucho que no puedas acompañarnos, ${data.name}. Estarás presente en nuestros corazones.`;
@@ -279,7 +279,7 @@
   }
 
   try {
-    const saved = localStorage.getItem("boda_rsvp_generico");
+    const saved = localStorage.getItem("boda_rsvp_demo_cm");
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed && parsed.name) {
@@ -307,7 +307,7 @@
 
       const payload = { name, contact, attending, guests, dietary, message, savedAt: new Date().toISOString() };
       try {
-        localStorage.setItem("boda_rsvp_generico", JSON.stringify(payload));
+        localStorage.setItem("boda_rsvp_demo_cm", JSON.stringify(payload));
       } catch {
         // continuar sin persistencia
       }
@@ -323,7 +323,7 @@
   if (rsvpResetBtn) {
     rsvpResetBtn.addEventListener("click", () => {
       try {
-        localStorage.removeItem("boda_rsvp_generico");
+        localStorage.removeItem("boda_rsvp_demo_cm");
       } catch {
         // ignorar
       }
