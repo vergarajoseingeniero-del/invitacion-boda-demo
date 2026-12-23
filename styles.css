@@ -689,25 +689,26 @@ body.envelope-locked {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: min(500px, 86vw);
-  margin-bottom: -4px;
+  gap: clamp(2px, 0.8vw, 10px);
+  width: min(440px, 84vw);
+  margin-bottom: clamp(18px, 3.5vh, 36px);
 }
 
 .swan-half {
-  width: 50%;
+  width: 48%;
   height: auto;
   display: block;
   transform-origin: center bottom;
+  filter: drop-shadow(0 12px 10px rgba(48, 88, 114, 0.24));
   transition: transform 4.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.55s;
 }
 
 .swan-half-left {
-  transform: translateX(-82%);
+  transform: translateX(-95%);
 }
 
 .swan-half-right {
-  transform: translateX(82%);
-  margin-left: -1px;
+  transform: translateX(95%);
 }
 
 .cinema-intro.is-act-2 .swan-half-left {
@@ -721,15 +722,15 @@ body.envelope-locked {
 }
 
 @keyframes swanBobLeft {
-  0%, 100% { margin-bottom: 0px; rotate: 0deg; }
-  35% { margin-bottom: 5px; rotate: 1.4deg; }
-  70% { margin-bottom: -2px; rotate: -1deg; }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  35% { translate: 0 -4px; rotate: 1.3deg; }
+  70% { translate: 0 2px; rotate: -0.9deg; }
 }
 
 @keyframes swanBobRight {
-  0%, 100% { margin-bottom: 0px; rotate: 0deg; }
-  40% { margin-bottom: 5px; rotate: -1.4deg; }
-  75% { margin-bottom: -2px; rotate: 1deg; }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  40% { translate: 0 -4px; rotate: -1.3deg; }
+  75% { translate: 0 2px; rotate: 0.9deg; }
 }
 
 .cinema-intro.is-act-3 .pond-stage,
